@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METAFilsafat — Materi di NotebookLM</title>
+<meta name="description" content="Materi METAFilsafat di NotebookLM, kerangka METAPhilosophia, serta visi dan misi menyikapi era AI dan pemikiran bebas.">
+<style>
+:root{--g:#0F3B40;--t:#17695E;--a:#E0A83C;--bg:#EAF6F3;--ink:#152A2C;--mu:#52666A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#cfeee7,transparent),var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{padding:44px 20px 30px;text-align:center;background:linear-gradient(160deg,#0F3B40,#17695E);color:#E6F7F2}
+header.top small{letter-spacing:.18em;text-transform:uppercase;color:#E8C778;font-weight:700}
+header.top h1{font:600 clamp(28px,6vw,44px)/1.15 Georgia,"Times New Roman",serif;margin:.4em auto .3em;max-width:760px}
+header.top p{max-width:640px;margin:0 auto;color:#BFE3DA}
+nav.tab{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:10px;background:rgba(15,59,64,.96);backdrop-filter:blur(6px)}
+nav.tab a{color:#E6F7F2;text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.3)}
+nav.tab a:hover,nav.tab a:focus-visible{background:var(--a);color:#2A1D00;border-color:var(--a);outline:none}
+main{max-width:860px;margin:0 auto;padding:26px 16px 60px}
+section{margin-bottom:40px;scroll-margin-top:64px}
+h2.sec{font:600 26px/1.2 Georgia,serif;margin:0 0 6px;color:var(--g)}
+p.sub{color:var(--mu);margin:0 0 16px}
+.kt{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:10px 0;background:#fff;border:1px solid #cfe3de;border-radius:16px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.kt:hover,.kt:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,59,64,.14);outline:2px solid var(--t)}
+.kt b{font-size:28px;width:48px;height:48px;display:grid;place-items:center;background:#E3F4F0;border-radius:12px;flex:none;font-weight:400}
+.kt span{flex:1;display:flex;flex-direction:column}.kt strong{font-size:17px;color:var(--g)}.kt em{font-style:normal;color:var(--mu);font-size:14px}
+.kt i{font-style:normal;color:var(--t);font-weight:700}
+#visi{background:#fff;border:1px solid #cfe3de;border-radius:20px;padding:22px 20px}
+#visi .tm-hero small{color:var(--t);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#visi .tm-hero h2{font:600 30px/1.2 Georgia,serif;margin:.2em 0;color:var(--g)}
+#visi .tm-hero b{display:block;color:var(--t)}#visi .tm-hero p{color:var(--mu)}
+#visi .tm-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#visi .tm-nav a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--g);background:#E3F4F0;padding:7px 14px;border-radius:99px;font-weight:600;font-size:14px}
+#visi .tm-nav i{font-style:normal;background:var(--a);color:#2A1D00;border-radius:99px;padding:0 7px;font-size:12px}
+#visi .tm-s{border-top:1px solid #e1eeea;padding-top:18px;margin-top:18px;scroll-margin-top:64px}
+#visi .tm-k{color:var(--a);font-weight:800;letter-spacing:.1em}
+#visi h3{font:600 22px/1.3 Georgia,serif;margin:.2em 0 .6em;color:var(--g)}
+#visi .tm-lead{font-size:18px;color:var(--g);font-weight:600}
+#visi blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--a);background:#FFF9EA;border-radius:0 12px 12px 0}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kt{transition:none}}
+#mp{background:#fff;border:1px solid #cfe3de;border-radius:20px;padding:22px 18px}
+#mp small{display:block;color:var(--t);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+#mp h3{font:600 22px/1.3 Georgia,serif;margin:.2em 0 .5em;color:var(--g)}#mp h4{font:600 18px/1.3 Georgia,serif;margin:1.4em 0 .4em;color:var(--g)}#mp h5{font:600 17px/1.3 Georgia,serif;margin:.3em 0 .5em;color:var(--g)}
+#mp p{margin:.6em 0}#mp .mp-lead{font-size:18px;color:var(--g);font-weight:600}
+.mp-hero{text-align:center;padding:6px 0 14px}.mp-hero h2{font:700 clamp(26px,7vw,40px)/1.1 Georgia,serif;letter-spacing:.06em;margin:.2em 0;color:var(--g)}.mp-hero b{display:block;color:var(--t);font-size:18px}.mp-hero .mp-tag{font-weight:700;color:var(--g);margin-top:14px}.mp-hero p{color:var(--mu)}
+.mp-3,.mp-2,.mp-4{display:grid;gap:12px;margin:14px 0}
+.mp-3>div,.mp-2>div,.mp-4>div{background:#F2FAF8;border:1px solid #d8ebe6;border-radius:14px;padding:14px 16px}
+.mp-3>div p,.mp-2>div p,.mp-4>div p{margin:.3em 0;font-size:15px;color:#2d4346}.mp-3 i,.mp-2 i,.mp-4 i{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a6a0c}
+.mp-3 h3{font-size:18px;margin:.3em 0}
+.mp-2 .hl{background:#FFF9EA;border-color:#f0e0b0}
+@media(min-width:700px){.mp-3{grid-template-columns:repeat(3,1fr)}.mp-2{grid-template-columns:1fr 1fr}.mp-4{grid-template-columns:repeat(4,1fr)}}
+.mp-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.mp-nav a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--g);background:#E3F4F0;padding:7px 14px;border-radius:99px;font-weight:600;font-size:14px}.mp-nav i{font-style:normal;background:var(--a);color:#2A1D00;border-radius:99px;padding:0 7px;font-size:12px}
+.mp-s{border-top:1px solid #e1eeea;padding-top:20px;margin-top:22px;scroll-margin-top:64px}.mp-k{color:var(--a);font-weight:800;letter-spacing:.1em;font-size:20px}
+#mp blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--a);background:#FFF9EA;border-radius:0 12px 12px 0;font-style:italic}#mp blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--mu);margin-top:6px}
+.mp-note{background:#E3F4F0;border-radius:12px;padding:10px 14px;font-size:15px}
+.mp-dia{border:1px dashed #9cc7bd;border-radius:16px;padding:14px;margin:16px 0;background:#F7FCFB}.mp-dia>b{display:block;font:600 17px Georgia,serif;color:var(--g);margin:2px 0 12px}
+.mp-dia span{display:block;font-size:13px;color:var(--mu);font-weight:400}.mp-dia u{text-decoration:none;font-weight:800;color:var(--g);font-size:13px;letter-spacing:.05em}
+.d1{background:var(--g);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:800;letter-spacing:.06em}.d1 span{color:#BFE3DA}
+.d2{border:2px solid var(--t);border-radius:12px;padding:12px;margin:10px 0;text-align:center}.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.ops em{font-style:normal;background:#E3F4F0;border-radius:8px;padding:6px 0;font-weight:700;color:var(--g);font-size:14px}
+.d34{display:grid;grid-template-columns:1fr 1fr;gap:10px}.d34>div{background:#FFF9EA;border:1px solid #f0e0b0;border-radius:12px;padding:10px;text-align:center}
+.mp-f{background:#F2FAF8;border:1px solid #d8ebe6;border-radius:14px;padding:12px 14px;margin:14px 0}.mp-f>b{font-size:13px;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.chips button{font:inherit;font-size:14px;font-weight:600;border:1px solid #b9d8d1;background:#fff;color:var(--g);padding:6px 14px;border-radius:99px;cursor:pointer}.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.mp-f label{display:block;font-size:13px;color:var(--mu);font-weight:600}.mp-f input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #b9d8d1;border-radius:10px;background:#fff}
+.mp-terms{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.mp-terms[hidden],.mp-terms li[hidden]{display:none}
+.mp-terms button{width:100%;text-align:left;font:inherit;font-weight:700;color:var(--g);background:#fff;border:1px solid #cfe3de;border-radius:12px;padding:10px 14px;cursor:pointer}.mp-terms button small{margin-bottom:2px}
+.mp-terms button.on{border-color:var(--t);box-shadow:0 0 0 2px rgba(23,105,94,.18);background:#F2FAF8}.mp-terms button:disabled{cursor:default;color:#4a6064;background:#f7fbfa}
+@media(min-width:700px){.mp-terms{grid-template-columns:1fr 1fr}}
+.mp-empty{color:var(--mu);text-align:center}
+.mp-card{border:1px solid #cfe3de;border-radius:16px;padding:16px;margin:14px 0;background:#fff;box-shadow:0 4px 16px rgba(15,59,64,.06)}.mp-card h4{margin-top:.2em}
+.r{border-radius:12px;padding:10px 14px;margin:10px 0;background:#F2FAF8}.r b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.r p{margin:.2em 0}
+.r.bad{background:#FDF1EE}.r.bad b{color:#a4442d}.r.ok{background:#E8F6EE}.r.ok b{color:#1c6b43}.r.src{background:#FFF9EA}.r.src b{color:#9a6a0c}
+.mp-flow{margin:16px 0;padding:14px;border:1px dashed #9cc7bd;border-radius:16px;background:#F7FCFB;text-align:center}
+.mp-flow .src0{background:var(--g);color:#fff;border-radius:12px;padding:12px}.mp-flow .src0 b{display:block;letter-spacing:.1em;font-size:12px;color:#E8C778}.mp-flow .src0 span{display:block;font-size:13px;color:#BFE3DA}
+.mp-flow .ar{padding:6px;color:var(--t);font-weight:700}.mp-flow .ar em{font-style:normal;font-size:13px;color:var(--mu)}
+.mp-flow .m{background:#fff;border:2px solid var(--t);border-radius:12px;padding:10px}.mp-flow .m i{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.1em;color:#9a6a0c}.mp-flow .m b{display:block;font:600 17px Georgia,serif;color:var(--g)}.mp-flow .m span{display:block;font-size:13px;color:var(--mu)}.mp-flow .m u{display:block;text-decoration:none;font-weight:800;color:#1c6b43;font-size:13px;margin-top:6px}
+.mp-steps{list-style:none;counter-reset:s;padding:0;margin:10px 0}.mp-steps li{counter-increment:s;position:relative;padding:4px 0 10px 44px}.mp-steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--a);color:#2A1D00;font-weight:800;display:grid;place-items:center}.mp-steps b{color:var(--g)}
+.mp-tb{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:14px 0;border:1px solid #cfe3de;border-radius:14px;overflow:hidden}
+.mp-tb th,.mp-tb td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #e1eeea}.mp-tb thead th{background:var(--g);color:#fff;font-size:13px}.mp-tb tbody th{background:#F2FAF8;color:var(--g);width:20%}.mp-tb tr:last-child>*{border-bottom:0}
+@media(max-width:699px){.mp-tb thead{display:none}.mp-tb,.mp-tb tbody,.mp-tb tr,.mp-tb th,.mp-tb td{display:block;width:100%}.mp-tb tr{border-bottom:1px solid #cfe3de}.mp-tb tbody th{width:100%}.mp-tb td:before{content:attr(data-l);display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}.mp-tb td:nth-of-type(1):before{color:#a4442d}.mp-tb td:nth-of-type(2):before{color:#1c6b43}}
+.mp-5{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.mp-5 li{background:#F2FAF8;border:1px solid #d8ebe6;border-left:4px solid var(--a);border-radius:12px;padding:10px 14px}.mp-5 i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9a6a0c}.mp-5 b{display:block;color:var(--g)}.mp-5 p{margin:.2em 0;font-size:15px}
+.mp-src{font-size:13px;color:var(--mu);border-top:1px solid #e1eeea;padding-top:12px;margin-top:22px}
+</style></head><body>
+<header class="top"><small>METAFilsafat</small><h1>Menalar mendasar di era AI</h1><p>Materi lengkap di NotebookLM: dokumen, audio, infografis, kuis, dan video. Disusun untuk berpikir kritis yang tetap mencari kebenaran.</p></header>
+<nav class="tab"><a href="#materi">Materi</a><a href="#mp">METAPhilosophia</a><a href="#visi">Visi &amp; Misi</a></nav>
+<main>
+<section id="materi"><h2 class="sec">Materi di NotebookLM</h2><p class="sub">Ketuk salah satu untuk membukanya di tab baru.</p><a class="kt" href="https://notebook.google.com/notebook/0f98a91d-9053-44e0-a338-6dc34c62d161/artifact/bbedc2e3-1bd3-4163-8312-c5a0baf7f596" target="_blank" rel="noopener"><b>📄</b><span><strong>METAPhilosophia</strong><em>Dokumen utama: kerangka epistemologi dan penjernihan istilah.</em></span><i>↗</i></a><a class="kt" href="https://notebooklm.link.google/m9OzKR7oirSV" target="_blank" rel="noopener"><b>🎧</b><span><strong>Menalar Mendasar &amp; Realistis</strong><em>Ringkasan audio untuk didengarkan.</em></span><i>↗</i></a><a class="kt" href="https://notebook.google.com/notebook/0f98a91d-9053-44e0-a338-6dc34c62d161/artifact/a5954ef8-f167-4d54-8e47-167f7615a18e" target="_blank" rel="noopener"><b>📖</b><span><strong>Relatif Tetapi Tetap Pasti</strong><em>Memahami kedalaman yang relatif dan kemendasaran yang pasti.</em></span><i>↗</i></a><a class="kt" href="https://notebook.google.com/notebook/0f98a91d-9053-44e0-a338-6dc34c62d161/artifact/ad8e7f02-d04b-49fa-b78e-38cf5ed2e6b1" target="_blank" rel="noopener"><b>🖼️</b><span><strong>Metafilsafat &amp; Kebenaran Mutlak</strong><em>Infografis ringkas.</em></span><i>↗</i></a><a class="kt" href="https://notebook.google.com/notebook/0f98a91d-9053-44e0-a338-6dc34c62d161/artifact/f824937e-b5ca-49d9-baf6-1fc431635bff" target="_blank" rel="noopener"><b>❓</b><span><strong>Metafilsafat Quiz</strong><em>Uji pemahaman Anda.</em></span><i>↗</i></a><a class="kt" href="https://notebook.google.com/notebook/0f98a91d-9053-44e0-a338-6dc34c62d161/artifact/9372c136-71c9-43e2-bce6-b14960424671" target="_blank" rel="noopener"><b>🎬</b><span><strong>Mengurai Labirin Polemik</strong><em>Video 7 menit.</em></span><i>↗</i></a></section>
+<section id="mp">
+<div class="mp-hero"><small>Filsafat · Tasawuf · Kalam · Sains</small><h2>METAPHILOSOPHIA</h2><b>Kerangka Epistemologi &amp; Penjernihan Istilah</b><p class="mp-tag">Menemukan Pegangan Keimanan di Tengah Arus Deras Istilah Global</p><p>Mengapa ribuan istilah filsafat, tasawuf, kalam, dan fisika modern kerap mengaburkan pemahaman—dan bagaimana menyaring semuanya lewat kebenaran mutlak universal agar kembali lurus kepada Al-Qur'an, Hadits, serta penjelasan ulama yang otoritatif.</p></div>
+<div class="mp-3">
+<div><i>01 · Prinsip Utama</i><h3>Melihat di Balik Istilah</h3><p>Istilah hanyalah bungkus bahasa. Penggunaan istilah intelektual, kalam, atau mistik bukan berarti sepaham dengannya, melainkan mendudukkan posisinya agar makna hakikinya tidak disalahpahami.</p></div>
+<div><i>02 · Filter Universal</i><h3>Menyaring Jutaan Ambiguitas</h3><p>Triliunan narasi dan perdebatan definisi yang tampak bertumpuk sebenarnya hanyalah kasus serupa yang diulang dengan istilah berbeda. Filter kebenaran mutlak menyederhanakannya secara kontekstual.</p></div>
+<div><i>03 · Jangkar Keimanan</i><h3>Kembali ke Ayat Muhkamat</h3><p>Setelah struktur makna di balik kata terbuka, arahkan kembali rujukannya kepada ayat muhkamat, Hadits, dan ulama yang kompeten—bukan terjebak cocoklogi atau kebingungan istilah asing.</p></div>
+</div>
+<nav class="mp-nav" aria-label="Loncat ke bagian METAPhilosophia"><a href="#mp1"><i>01</i>Mengapa METAFilsafat</a><a href="#mp2"><i>02</i>Empat Dimensi Kebenaran</a><a href="#mp3"><i>03</i>Bedah &amp; Pelurusan Istilah</a><a href="#mp4"><i>04</i>Tiga Cermin Realita</a><a href="#mp5"><i>05</i>Konversi Kontekstual</a><a href="#mp6"><i>06</i>Celah Kebenaran &amp; Pegangan</a></nav>
+
+<article class="mp-s" id="mp1"><span class="mp-k">01</span><small>Fondasi Berpikir &amp; Posisi Sikap</small><h3>Melampaui Sekadar Logika Duniawi</h3><p class="mp-lead">Berfilsafat Bukan Sekadar Merangkai Logika, Melainkan Mencintai Kebijaksanaan</p>
+<p>Di era kecerdasan buatan dan keterbukaan informasi global, fondasi keimanan menghadapi ujian argumentasi intelektual. Namun logika yang hanya terikat pengalaman fisik tidak cukup untuk menjangkau realita yang lebih halus.</p>
+<p>Merujuk pada akar makna <em>philo-sophia</em> (pencinta kebijaksanaan), berfilsafat bukan semata-mata mengadu kelihaian logika formal, melainkan mengetahui sesuatu sebagaimana apa adanya dan menyikapinya sebagaimana seharusnya. Seseorang bisa menjabarkan rasa minuman secara logis, tetapi pemahamannya tidak pernah utuh sebelum mencicipinya langsung. Begitu pula persoalan metafisik: akal logis harus didampingi kesadaran batin dan ketenangan meditatif agar penglihatan nalar tetap seimbang.</p>
+<p>METAFilsafat lahir karena filsafat klasik mewariskan banyak polemik yang tak kunjung selesai—bukan karena tak terjawab, melainkan karena pertanyaan dibahas pada level yang sempit dan tumpang tindih konteks. METAFilsafat menghindari perdebatan kusir dengan memetakan duduk perkara secara multidimensi, lalu mengerucutkannya menuju kebenaran pengetahuan mutlak universal.</p>
+<blockquote>“Mengkritik sebelum memahami apa yang mau dikritik adalah suatu kemustahilan, bahkan bisa dikatakan itu adalah tuduhan dalam kebodohan dan kekeliruan.”<cite>Imam Al-Ghazali — Pendahuluan Tahafut al-Falasifah (dikutip sebagai prinsip netralitas dan ketelitian sebelum menilai istilah)</cite></blockquote>
+<p class="mp-note">Penting ditegaskan sejak awal: pembahasan ini merupakan upaya penjernihan struktur makna, bukan fatwa atau ketetapan syar'i. Untuk urusan akidah dan fiqh yang mendetail, rujukan akhir tetap berada pada Al-Qur'an, Hadits, dan para ulama yang kompeten.</p>
+<h4>Peringatan Kesabaran: Dua Titik Penolakan Nalar</h4><p>Saat menyelami kerangka METAFilsafat, penalar biasanya menghadapi dua ujian kesabaran bertahap:</p>
+<div class="mp-2"><div><i>Titik 01 · Kesan Kontroversial</i><p>Pada awalnya ungkapan metafilosofis terasa janggal—seperti benturan fisika klasik menghadapi fisika kuantum. Namun jika sabar ditelusuri, bantahan terhadap kebenaran mutlak universal justru akan mengerucut memukul balik sang pembantah, memunculkan sadar diri.</p></div><div><i>Titik 02 · Tantangan Ego</i><p>Setelah melewati fase janggal, kebenaran mendasar justru terdengar sangat sederhana, seolah nasihat orang tua. Ego yang menyukai kerumitan bahasa sering menganggapnya "kurang greget", padahal kesederhanaan itulah fondasi kemutlakan yang menyentuh fitrah.</p></div></div>
+</article>
+
+<article class="mp-s" id="mp2"><span class="mp-k">02</span><small>Batu Loncatan Pertama Sebelum Berdiskusi</small><h3>Analogi Meja Makan &amp; Peta Konsep</h3><p class="mp-lead">Memisahkan Empat Dimensi Kebenaran Agar Logika Tidak Tumpang Tindih</p>
+<p>Banyak keraguan keimanan muncul bukan karena dalil kalah argumen, melainkan karena pencampuradukan antara “relatif” dan “subyektif”. Membedakan empat dimensi ini mencegah kita menyimpulkan bahwa kebenaran tidak memiliki kepastian.</p>
+<div class="mp-dia" role="img" aria-label="Skema meja kebenaran: mutlak di dasar, relatif berupa opsi A sampai D, subyektif dan obyektif di bawahnya">
+<small>Skema Struktural · Analogi Meja Kebenaran</small><b>Di Mana Posisi Pilihan dan Kepastian?</b>
+<div class="d1">01 · MUTLAK<span>Meja / batas terjauh tak mustahil</span></div>
+<div class="d2"><u>02 · RELATIF</u><span>Ragam kemungkinan netral — bukan benar/salah</span><div class="ops"><em>Opsi A</em><em>Opsi B</em><em>Opsi C</em><em>Opsi D</em></div></div>
+<div class="d34"><div><u>03 · SUBYEKTIF</u><span>Adaptasi &amp; pilihan personal (bisa benar/salah)</span></div><div><u>04 · OBYEKTIF</u><span>Keputusan &amp; bukti berlaku pada konteks</span></div></div></div>
+<p class="mp-note"><strong>Pukulan balik</strong> bagi klaim “semuanya relatif tanpa kemutlakan”: menyatakan bahwa segala sesuatu pasti relatif justru menegaskan adanya satu kemutlakan yang mendasari relativitas itu sendiri.</p>
+<h4>Analogi Meja Makan dan Hidangan</h4><p>Cara paling konkret untuk melihat bahwa keragaman pilihan (relatif) dan ketepatan memilih (subyektif) tidak pernah merusak kokohnya sandaran meja (mutlak).</p>
+<div class="mp-4"><div><i>01 · Mutlak</i><p>Meja atau sandaran utama yang menjadi batas terjauh. Mustahil dilampaui dan konsisten tanpa perubahan.</p></div><div><i>02 · Relatif</i><p>Beraneka ragam hidangan di atas meja. Relatif berarti ragam pilihan yang netral—bukan benar atau salah.</p></div><div><i>03 · Subyektif</i><p>Subyek memilih hidangan yang sesuai keadaannya. Di wilayah adaptasi inilah benar atau salah mulai terjadi.</p></div><div><i>04 · Obyektif</i><p>Keputusan yang disepakati tepat dan teruji nyata di meja itu—namun tetap terbatas pada konteks realita tersebut.</p></div></div>
+</article>
+
+<article class="mp-s" id="mp3"><span class="mp-k">03</span><small>Peta Pelurusan Istilah Lintas Disiplin · 10 Istilah Kunci</small><h3>Membedah Istilah Mistik, Filsafat, dan Sains yang Sering Disalahpahami</h3>
+<p>Banyak kegelisahan akidah muncul karena kegagalan membaca batas makna di balik istilah asing atau temuan sains mutakhir. Pilih istilah di bawah ini untuk membandingkan jebakan pemahamannya dengan pelurusan hakiki serta sandaran dalilnya.</p>
+<div class="mp-f" role="group" aria-label="Saring berdasarkan ranah istilah"><b>Saring Berdasarkan Ranah Istilah</b>
+<div class="chips"><button type="button" class="on" data-c="">Semua (10)</button><button type="button" data-c="Mistik &amp; Tasawuf">Mistik &amp; Tasawuf</button><button type="button" data-c="Filsafat &amp; Kalam">Filsafat &amp; Kalam</button><button type="button" data-c="Sains &amp; Psikologi">Sains &amp; Psikologi</button></div>
+<label>Cari Istilah atau Kata Kunci<input id="mpQ" type="search" placeholder="Misal: tajali, hulul, energi, superposisi, sebab…" autocomplete="off"></label></div>
+<ul class="mp-terms" id="mpT">
+<li data-c="Mistik &amp; Tasawuf"><button type="button" data-t="tajali" class="on"><small>Mistik &amp; Tasawuf</small>Tajali &amp; Cermin</button></li>
+<li data-c="Mistik &amp; Tasawuf"><button type="button" disabled><small>Mistik &amp; Tasawuf</small>Hulul, Ittihad &amp; "Ana Al-Haqq"</button></li>
+<li data-c="Mistik &amp; Tasawuf"><button type="button" disabled><small>Mistik &amp; Tasawuf</small>Wahdatul Wujud ("Ada" vs. "Nyata")</button></li>
+<li data-c="Filsafat &amp; Kalam"><button type="button" disabled><small>Filsafat &amp; Kalam</small>Emanasi vs. Kehendak (Kun Fa Yakun)</button></li>
+<li data-c="Filsafat &amp; Kalam"><button type="button" disabled><small>Filsafat &amp; Kalam</small>Sebab Relatif vs. Sebab Mutlak</button></li>
+<li data-c="Filsafat &amp; Kalam"><button type="button" disabled><small>Filsafat &amp; Kalam</small>Potensi &amp; Aktualisasi</button></li>
+<li data-c="Sains &amp; Psikologi"><button type="button" disabled><small>Sains &amp; Psikologi</small>“Energi Tak Diciptakan” (Termodinamika I)</button></li>
+<li data-c="Sains &amp; Psikologi"><button type="button" disabled><small>Sains &amp; Psikologi</small>Superposisi &amp; Quantum Entanglement</button></li>
+<li data-c="Sains &amp; Psikologi"><button type="button" disabled><small>Sains &amp; Psikologi</small>Kekosongan Kuantum &amp; Creatio Ex Nihilo</button></li>
+<li data-c="Sains &amp; Psikologi"><button type="button" disabled><small>Sains &amp; Psikologi</small>Flow State, Mindfulness &amp; Affordance</button></li>
+</ul><p class="mp-empty" id="mpE" hidden>Tidak ada istilah yang cocok.</p>
+<div class="mp-card" id="mpD"><small>Mistik &amp; Tasawuf · Pelurusan Makna Hakiki</small><h4>Tajali &amp; Cermin</h4><p class="mp-lead">Penampakan Tanda Kuasa-Nya, Bukan Penyatuan Dzat</p>
+<div class="r"><b>Pemahaman yang Beredar</b><p>Sering dianggap seolah Dzat Allah "masuk", "menjelma", atau terpantul langsung di dalam makhluk seperti bayangan wajah di kaca.</p></div>
+<div class="r bad"><b>Jebakan / Bias Kognitif</b><p>Mengira cermin ciptaan memantulkan wujud atau Dzat Tuhan secara imanen, atau menyalahkan sunnatullah ketika realita terasa kacau dan tidak adil.</p></div>
+<div class="r ok"><b>Pelurusan METAFilsafat</b><p>Tajali berarti penampakan tanda-tanda kekuasaan dan kehendak-Nya dalam bentuk ciptaan yang terus bergantung kepada-Nya. Cermin ke-1 (ciptaan) selalu bening; yang bisa buram dan rusak hanyalah Cermin ke-2 (persepsi indera) dan Cermin ke-3 (hati yang dikotori ego).</p></div>
+<div class="r src"><b>Sandaran Al-Qur'an, Hadits &amp; Ulama</b><p>QS. Fatir: 41 (Allah menahan langit dan bumi agar tidak lenyap) &amp; QS. Al-Mulk: 4 (ulangi pandanganmu, tak ada cacat pada ciptaan-Nya).</p></div></div>
+</article>
+
+<article class="mp-s" id="mp4"><span class="mp-k">04</span><small>Kesadaran, Wahyu, Ilham &amp; Tiga Cermin</small><h3>Mengapa Realita Terasa Kabur</h3><p class="mp-lead">Tiga Cermin Realita: Yang Tidak Pernah Rusak adalah Sunnatullah-Nya</p>
+<p>Analogi cermin dalam tasawuf sering disalahpahami sebagai kesatuan wujud Tuhan dan makhluk. Padahal mekanismenya bekerja melalui tiga lapis cermin: Ciptaan (Tajali), Kesadaran Fisikal, dan Hati sebagai pusat kehendak.</p>
+<div class="mp-flow" role="img" aria-label="Aliran pantulan persepsi dari sumber mutlak melalui tiga cermin"><small>Simulasi Aliran Pantulan Persepsi</small>
+<div class="src0"><b>SUMBER MUTLAK</b>Kehendak-Nya<span>(Bukan Dzat-Nya yang imanen)</span></div><div class="ar">↓ <em>Bening &amp; Terarah</em></div>
+<div class="m"><i>CERMIN KE-1</i><b>Tajali (Ciptaan)</b><span>Realita &amp; Sunnatullah</span><u>SELALU BENING</u><span>Tidak pernah rusak atau cacat (QS 67:4)</span></div><div class="ar">↓ <em>Cermin 2 Buram (Bias)</em></div>
+<div class="m"><i>CERMIN KE-2</i><b>Kesadaran Lahir</b><span>Indera &amp; Otak (Relatif)</span><u>PERSEPSI AKURAT</u><span>Menangkap realita dinamis &amp; terukur</span></div><div class="ar">↓ <em>Cermin 3 Keruh (Ego)</em></div>
+<div class="m"><i>CERMIN KE-3</i><b>Hati &amp; Akal</b><span>Pusat Kehendak</span><u>FITRAH JERNIH</u><span>Menyaring fakta dari halusinasi</span></div></div>
+<div class="mp-card"><h4>Kondisi Bening: Doa &amp; Ikhtiar Menggeser Sudut Pandang</h4><p>Doa tidak mengubah sistem keadilan Ilahi, melainkan menggeser sudut cermin kesadaran kita agar tepat menghadap rahmat dan hukum-Nya. Ketika Cermin ke-2 (indera/akal) sehat dan Cermin ke-3 (hati) tenang, pantulan Cermin ke-1 terbaca utuh tanpa halusinasi.</p></div>
+<div class="mp-2"><div><i>Batas Otoritas Batin</i><h5>Wahyu, Ilham Laduni, dan Hipnotis Tidak Sama</h5><p>Salah satu bahaya pencampuran istilah adalah menyamakan pengalaman psikis dengan wahyu. Wahyu khusus bagi para nabi dan mustahil berupa halusinasi atau hipnotis. Ilham / laduni bagi hamba tetap wajib disandarkan pada Al-Qur'an dan Hadits. Sementara hipnotis atau rekayasa bawah sadar berisiko mendatangkan halusinasi karena memanipulasi Cermin ke-2.</p></div>
+<div><i>Anatomi Diri</i><h5>Ruh, Jiwa (Cetakan), dan Hati yang Teruji</h5><p><strong>Ruh</strong> adalah kehendak yang hidup dan bergerak terus-menerus.</p><p><strong>Jiwa</strong> adalah cetakan karakter (dari fisik, lingkungan, maupun bawah sadar). Saat berhadapan dengan pilihan jiwa mulia atau rendah, muncullah ujian kehendak.</p><p><strong>Hati</strong> adalah wajah jiwa yang tampak. Hati yang tidak terhalang pilihan hanyalah cermin kehendak; hati yang lulus ujian pilihan adalah refleksi dari jiwa yang tenang dan bersyukur.</p></div></div>
+</article>
+
+<article class="mp-s" id="mp5"><span class="mp-k">05</span><small>Metode Kerja METAFilsafat</small><h3>Mengganti Istilah Tanpa Keluar Konteks</h3><p class="mp-lead">Konversi Kontekstual: Teknik Menembus Bungkus Kata</p>
+<p>Ketika kita menguasai struktur makna di balik kata, kita tidak lagi terjebak perdebatan definisi yang kaku. Kita bisa mengganti istilah apa pun dengan padanan yang lebih jernih tanpa keluar dari konteksnya, serta menalar lintas skala tanpa jatuh ke dalam <em>fallacy of composition</em>.</p>
+<div class="mp-card"><small>Kasus 1</small><h4>Apakah QS. An-Nur: 35 Menyebut Allah Itu Cahaya (Energi)?</h4>
+<ol class="mp-steps"><li><b>Bacaan Permukaan (Rancu)</b><p>Mengira posisi kata berurutan dalam kalimat “Allah cahaya langit dan bumi” berarti Dzat Allah tersusun dari foton atau energi cahaya.</p></li>
+<li><b>Konversi Kontekstual</b><p>Memeriksa hierarki kepemilikan makna bersama QS. Al-An'am: 76 &amp; QS. Al-Baqarah: 255: cahaya bintang dan matahari bisa terbenam serta terhalang, sedangkan Allah tak pernah terputus. Maka “cahaya-Nya” adalah petunjuk dan tanda kekuasaan-Nya yang menerangi alam, bukan Dzat-Nya yang terbatas.</p></li>
+<li><b>Kebenaran Mutlak Universal</b><p>Yang Maha Mengurus tak pernah terhalang; sebab mutlak tidak mungkin setara dengan energi relatif yang saling membatasi. Istilah “cahaya” lurus sebagai perumpamaan petunjuk, bukan identifikasi materi.</p></li></ol></div>
+<div class="mp-2"><div class="hl"><i>Aturan 418 · Syarat Perbandingan yang Sah</i><p>Memperbandingkan dua hal untuk mencari kemiripan hanya sah jika keduanya berada pada konteks (wilayah kerja) yang sama. Misalnya, definisi “lingkaran tak bersudut” adalah mutlak di konteks geometri, sedangkan “lingkaran cinta penuh sudut pengorbanan” berada di dimensi perasaan. Menyatukan keduanya secara paksa melahirkan absurditas.</p></div>
+<div class="hl"><i>Lintas Skala · Mengatasi Tuduhan Fallacy of Composition</i><p>Pengkritik kerap menuduh kaum beriman melakukan fallacy of composition karena memahami Tuhan Yang Maha Besar dari ciptaan yang terbatas. Padahal fisika kuantum pun mempelajari hukum semesta raksasa lewat skala kuantum yang sangat kecil—karena aksioma di baliknya bersifat lintas skala (seperti prinsip bahwa ruang tertutup tak dapat bertambah melampaui dirinya sendiri tanpa tambahan dari luar).</p></div></div>
+</article>
+
+<article class="mp-s" id="mp6"><span class="mp-k">06</span><small>Sikap Intelektual &amp; Penutup</small><h3>Dari Waswas Menuju Kelegaan</h3><p class="mp-lead">Celah Kebenaran Menutup Celah Pembenaran</p>
+<p>Kebiasaan serba cepat membuat banyak orang mudah menemukan “celah” untuk membantah agama atau membenarkan keraguan diri. Padahal dengan ketelitian, celah pembenaran itu justru hanyalah celah kebenaran—benang merah yang belum selesai disambungkan.</p>
+<table class="mp-tb"><thead><tr><th>Dimensi Pengamatan</th><th>Celah Pembenaran (Membantah Terburu-buru)</th><th>Celah Kebenaran (Meluruskan dengan Sabar)</th></tr></thead><tbody>
+<tr><th scope="row">Sains &amp; Probabilitas</th><td data-l="Celah Pembenaran">Menganggap perubahan rumus atau ketidakpastian kuantum membuktikan semesta tanpa kepastian atau tanpa Tuhan.</td><td data-l="Celah Kebenaran">Menyadari bahwa probabilitas mustahil berpola tanpa kepastian yang mendasarinya. Ketidakpastian Heisenberg hanyalah batas interaksi kita, bukan ketiadaan hukum.</td></tr>
+<tr><th scope="row">Beban Pembuktian (Burden of Proof)</th><td data-l="Celah Pembenaran">Menolak keberadaan sesuatu lalu merasa bebas tanpa bukti karena menganggap pembuktian hanya milik pihak yang mengiyakan.</td><td data-l="Celah Kebenaran">Menyadari bahwa menegaskan ketiadaan pun menuntut alasan: membuktikan tidak adanya jejak atau tanda kemungkinannya secara konsisten.</td></tr>
+<tr><th scope="row">Kepastian &amp; Misteri</th><td data-l="Celah Pembenaran">Menuntut semua misteri agama harus teralami langsung secara empirik, padahal mengakui bahwa manusia tak sanggup menjawab semua misteri.</td><td data-l="Celah Kebenaran">Membedakan antara sesuatu yang dapat dinalar melalui konsekuensi logis mutlak dengan sesuatu yang harus dialami langsung secara fisik.</td></tr>
+<tr><th scope="row">Al-Qur'an &amp; Ilmu</th><td data-l="Celah Pembenaran">Mencari-cari ayat mutasyabihat untuk dipelintir atau menuduh Al-Qur'an tidak ilmiah karena bukan buku teks rumus.</td><td data-l="Celah Kebenaran">Menjadikan ayat muhkamat sebagai fondasi nalar (QS. Ali 'Imran: 7), lalu melihat garis besar universalnya yang selaras dengan hukum alam.</td></tr></tbody></table>
+<h4>Lima Pegangan Praktis di Arus Informasi Global</h4>
+<ol class="mp-5"><li><i>Pegangan 01</i><b>Jangan Berhenti di Permukaan Istilah</b><p>Baik mendengar istilah tajali, emanasi, superposisi, maupun flow state, cari struktur makna di baliknya sebelum menerima atau menolak.</p></li>
+<li><i>Pegangan 02</i><b>Uji Batas Mutlak vs. Relatif</b><p>Pastikan apakah sebuah pernyataan membahas batas mutlak, ragam kemungkinan relatif, adaptasi subyektif, atau kesepakatan obyektif yang terbatas.</p></li>
+<li><i>Pegangan 03</i><b>Waspadai Bias Kognitif &amp; Cocoklogi</b><p>Jangan mencampuradukkan kemiripan bunyi kalimat dengan kesatuan makna. Pastikan konteksnya sejajar sebelum menarik kesimpulan.</p></li>
+<li><i>Pegangan 04</i><b>Jernihkan Cermin Persepsi &amp; Hati</b><p>Rawat ketenangan batin melalui dzikir langsung kepada-Nya, doa yang menggeser sudut pandang, dan ikhtiar yang menjaga keselarasan akal serta fitrah.</p></li>
+<li><i>Pegangan 05</i><b>Kembalikan pada Al-Qur'an, Hadits &amp; Ulama</b><p>Sadar diri atas keterbatasan nalar pribadi. Penjelasan filosofis atau ilmiah hanyalah jembatan; rujukan akidah dan syariat tetap pada para ulama yang memahami Al-Qur'an dan Hadits.</p></li></ol>
+<p class="mp-src"><strong>Catatan Sumber &amp; Rujukan Materi:</strong> Seluruh kerangka, analogi, dan pelurusan istilah pada halaman ini disusun dari naskah sumber Addendum, METAPhilosophia Bagian 1–3, serta Substack Bagian 1–2, merujuk ayat-ayat Al-Qur'an (antara lain QS. Ali 'Imran: 7; QS. Al-A'raf: 40; QS. Al-An'am: 76; QS. Al-Baqarah: 255; QS. An-Nur: 35; QS. Fatir: 41; QS. Al-Mulk: 4; QS. Luqman: 34; QS. At-Tur: 35; QS. Al-Insan: 1 &amp; 25; QS. Al-Jumu'ah: 10), Hadits riwayat Bukhari dan Muslim, serta pembahasan karya Imam Al-Ghazali (Tahafut al-Falasifah, Al-Munqidh min al-Dhalal, Misykat al-Anwar).</p>
+</article>
+</section>
+
+<section><div class="tm-in" id="visi">
+    <header class="tm-hero">
+      <small>MetaFilsafat</small>
+      <h2>VISI &amp; MISI</h2>
+      <b>Menyikapi Era AI &amp; Pemikiran Bebas</b>
+      <p>Mengembalikan berfilsafat pada hakikatnya: mencintai kebijaksanaan, mencari kebenaran, dan tidak terjebak mencari celah pembenaran.</p>
+    </header>
+    <nav class="tm-nav" aria-label="Loncat ke bagian">
+      <a href="#tmV1"><i>01</i>Menyikapi Era AI &amp; Pemikiran Bebas</a>
+      <a href="#tmV2"><i>02</i>Kembali ke Ulama</a>
+      
+    </nav>
+    <section id="tmV1" class="tm-s tm-v">
+      <span class="tm-k">01</span>
+      <h3>Menyikapi Era AI &amp; Pemikiran Bebas</h3>
+        <p class="tm-lead">Di era AI, pemikiran logis benar - benar dipromosikan secara terbuka oleh AI itu sendiri.</p>
+        <p>AI memicu masyarakat untuk berpikir kritis, dan disinilah peran filsafat menjadi kuat sebagai agen pemikiran bebas.</p>
+        <p>Di titik inilah perlunya menyikapi dengan kewaspadaan kecenderungan pemikiran bebas yang seharusnya berpikir bebas yang meluaskan hikmah tetapi justru mengarah ke kebebasan mencari celah kebenaran.</p>
+        <p>Di titik inilah diperlukan mengembalikan berfilsafat yang terpromosikan oleh AI, agar menjadi berfilsafat yang hakiki yang kritis mencari kebenaran dan bukan bebas bertanya yang menjebak mencari celah pembenaran.</p>
+        <p>Di sini pula peran metafilsafat yang mengingatkan filsafat agar kembali ke jalur awal yang menerima kebijaksanaan yang berarti menerima metafisika &amp; agama sebagai penuntun hidup dan bukannya memisahkan dari agama.</p>
+        <p>Di sinilah perlunya pendekatan AI dengan pendekatan filosofis yang hakiki, sebagai pendekatan metafilosofis.</p>
+        <p>Tak perlu metafilsafat sebenarnya bagi filsafat, sejauh berfilsafatnya kembali ke jalur awal "mencintai kebijaksanaan" yang berarti tak menolak model kebijaksanaan dari arah agama.</p>
+        <p>Namun ketika filsafat sebagai promotor berpikir kritis tetapi menolak agama dan model filsafat seperti ini yang justru mulai berkembang di era AI, maka disinilah perlunya mereka yang mengingatkan filsafat, yaitu meta yang melampaui untuk mengingatkan filsafat kembali ke visi &amp; misi awalnya "mencintai kebijaksanaan" yang tidak mendikotomi kebijaksanaan</p>
+        <p>Atas dasar inilah pendekatan filsafat baru atau metafilsafat, diperlukan untuk mengembalikan fungsi berpikir kritis untuk mencari kebenaran dan tak terjebak mencari celah pembenaran</p>
+        <p>Di titik inilah perlunya pendekatan metafilsafat yang mengedepankan kebenaran mutlak universal, agar mampu melihat sesuatu secara mendasar melampaui kedalaman yang mengatasi ambiguitas.</p>
+        <p>Materi pembahasannya juga harus benar - benar lintas skala intelektual, dalil agama &amp; sains empirik yang sejauh ini masih sangat minim dan perlu diberdayakan lebih lanjut.</p>
+        <p>Dan langkah awalnya dengan menyusun argumentasi melalui konversi dalil agama ke ranah intelektual kritis, sehingga pengaruh AI yang menguatkan kecenderungan berpikir bebas ala filosofis, memiliki penyeimbang yang cukup kuat, agar pengaruh pertimbangan khas AI tidak mudah disalah gunakan untuk menggoyahkan keimanan.</p>
+        <p>Mari kita mulai memperbanyak materi diskusi intelektual yang tak selalu harus identik dengan berfilsafat, agar kita mampu melihat ungkapan intelektual dari filsafat, agama &amp; sains, sehingga dimensi menalar kita lebih kaya dan tak terjebak budaya bebas bertanya yang justru membuat mudah bertanya bertubi - tubi, namun pada akhirnya terjebak banyak bertanya dan sedikit jawaban lalu berimprovisasi yang justru menjauhkan dari kebenaran atau justru mengarah ke kebuntuan yang memicu keputus-asaan yang mengarah ke ateis.</p>
+        <p>Ini hal yang krusial, kritis, penting perlu diwaspadai karena sederhana, yaitu kita telah memasuki era AI yang memicu berpikir bebas yang penuh ambiguitas</p>
+    </section>
+    <section id="tmV2" class="tm-s tm-v">
+      <span class="tm-k">02</span>
+      <h3>Kembali ke Ulama</h3>
+        <p class="tm-lead">Pada akhirnya kita semua sebagai umat Islam, tak memadai dalam memahami khasanah seluas Islam kecuali mau menerima pengajaran dari Ulama.</p>
+        <p>Atas dasar hal ini semuanya, kita perlu memperbanyak materi Islam yang jelas dibandingkan diambil dari  luar yang penuh ambiguitas dengan perbedaan pendapat di sana sini menyalah pahami Islam.</p>
+        <p>Dari materi yang jelas, nantinya dikonversi ke format intelektual untuk kalangan filsafat agar tidak lagi mengedepankan perdebatan melainkan lebih mengedepankan meluruskan</p>
+        <p>Tak ada materi politik, fiqh atau debat agama. Jadi ini upaya kita menjembatani di antara Ulama &amp; metaphilosophia di sisi materi yang berbeda tetapi saling melengkapi, dalam menghadapi era AI.</p>
+        <p>Sekali lagi, ini hal yang krusial, kritis, penting perlu diwaspadai karena sederhana, yaitu kita telah memasuki era AI yang memicu berpikir bebas yang penuh ambiguitas, dimana debat sudah banyak dilakukan antara manusia dengan robot.</p>
+        <p>Ya, budaya debat menjadi biasa di era AI dan bahkan difasilitasi oleh AI. Dan sebenarnya AI bisa membantu dengan cepat memahami materi keimanan kita dan bukannya dipakai untuk mengkritisi keimanan dengan dilabeli berpikir kritis padahal ternyata menjauhkan dari hikmah atau hidayah yang seolah bertolak belakang</p>
+        <p>Di sinilah perlunya kita saling membantu memperkaya materi hikmah / hidayah dari sisi agama dengan pendekatan intelektual yang universal yang tak sesempit sains atau filsafat.</p>
+        <p>Karena berfilsafat memang mengajak berpikir kritis mengedepankan intelektual, tetapi bukan berarti berpikir kritis atau pendekatan intelektual hanya sebatas berfilsafat.</p>
+        <p>Karena berpikir kritis atau pendekatan intelektual tak harus melalui berfilsafat, melainkan melalui Al Quran telah cukup untuk berpikir melampaui filsafat &amp; melampaui metafilsafat, dan justru menjadi induk berpikir kritis multi dimensi</p>
+        <p>Jadi di sinilah metafilsafat belajar dari Al Quran agar mampu bermeta nalar mengimbangi konsekuensi logis dari era AI yang cenderung menguatkan kecenderungan berpikir kritis namun lemah dalam fondasi berpikir kritis</p>
+    </section>
+    <p class="tm-top"><a href="#tmPanVisi">↑ Kembali ke atas</a> · </p>
+  </div></section>
+</main><footer>METAFilsafat · materi dibuka di NotebookLM</footer><script>
+(function(){var c="",q="",L=document.querySelectorAll("#mpT li"),E=document.getElementById("mpE");
+function f(){var n=0;for(var i=0;i<L.length;i++){var li=L[i],ok=(!c||li.dataset.c===c)&&(!q||li.textContent.toLowerCase().indexOf(q)>-1);li.hidden=!ok;if(ok)n++}E.hidden=n>0}
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".chips button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");c=b.dataset.c;f()}});
+var I=document.getElementById("mpQ");if(I)I.oninput=function(){q=I.value.trim().toLowerCase();f()}})();
+</script></body></html>
