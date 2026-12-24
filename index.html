@@ -403,7 +403,7 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   <p id="msg">Membuka server…</p>
   <div class="aksi" id="aksi"></div>
 </div>
-<p style="margin:0;font-size:11px;opacity:.45">pintu v6</p>
+<p style="margin:0;font-size:11px;opacity:.45">pintu v7</p>
 <script>
 /* Tentang MetaFilsafat: isi interaktif dan tautan loncat antarbagian (termasuk ke simulasi di bagian lain halaman) */
 (function(){
@@ -495,7 +495,7 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   var msg = document.getElementById('msg'), aksi = document.getElementById('aksi'), spin = document.getElementById('spin');
   var dasar = SERVER_BAWAAN;                // alamat server (diperbarui dari config.json bila ada)
   window.__dasar = dasar;
-  var t0 = Date.now(), tahan = false, tujuan = '', siap = false, sisaTimer = null;
+  var t0 = Date.now(), tahan = true, tujuan = '', siap = false, sisaTimer = null;
   function tombol(t, fn, g) { var b = document.createElement('button'); b.textContent = t; if (g) b.className = 'g'; b.onclick = fn; aksi.appendChild(b); }
   function masuk() { if (tujuan) location.replace(tujuan); }
   function gagal(t) {
@@ -507,12 +507,11 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   }
   function tampilAksi() {
     aksi.innerHTML = '';
-    tombol('Masuk sekarang', masuk);
-    tombol(tahan ? 'Lanjutkan otomatis' : 'Tetap di sini', function () { tahan = !tahan; if (!tahan) t0 = Date.now() - TUNDA + 2000; tampilAksi(); tik(); }, true);
+    tombol('Masuk ke METAMetrik ›', masuk);
   }
   function tik() {
     if (!siap) return;
-    if (tahan) { msg.textContent = 'Server siap. Ketuk "Masuk sekarang" kapan saja.'; spin.style.display = 'none'; return; }
+    if (tahan) { msg.textContent = 'Server siap. Ketuk "Masuk ke METAMetrik" kapan saja.'; spin.style.display = 'none'; return; }
     spin.style.display = '';
     var sisa = Math.max(0, Math.ceil((TUNDA - (Date.now() - t0)) / 1000));
     if (sisa <= 0) { clearInterval(sisaTimer); msg.textContent = 'Masuk…'; return masuk(); }
