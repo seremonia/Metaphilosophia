@@ -86,6 +86,7 @@
 </div>
 <script>
 (async function () {
+  var SERVER_BAWAAN = 'https://metametrik.shares.zrok.io';   // cadangan bila config.json hilang/rusak; config.json tetap diutamakan
   var TUNDA = 5000;                         // lama banner tampil sebelum masuk otomatis (ms)
   var msg = document.getElementById('msg'), aksi = document.getElementById('aksi'), spin = document.getElementById('spin');
   var t0 = Date.now(), tahan = false, tujuan = '', siap = false, sisaTimer = null;
@@ -112,9 +113,13 @@
     msg.textContent = 'Server siap. Masuk otomatis dalam ' + sisa + ' detik…';
   }
   try {
-    var r = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' });
-    var c = await r.json();
-    var s = String(c.server || '').replace(/\/+$/, '');
+    var c = {};
+    try {                                   // alamat server dibaca dari config.json; bila gagal, pakai alamat bawaan di bawah
+      var r = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      c = await r.json();
+    } catch (e0) { c = { server: SERVER_BAWAAN }; }
+    var s = String(c.server || SERVER_BAWAAN).replace(/\/+$/, '');
     if (!/^https:\/\//.test(s) || s.indexOf('GANTI-DENGAN') >= 0) return gagal('Alamat server belum diisi di config.json.');
     // teruskan path & query (mis. /?menu=...) dan hash ke server
     tujuan = s + '/' + (location.search || '') + (location.hash || '');
