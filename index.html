@@ -129,14 +129,24 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   #mfOv.mf-door{position:static;inset:auto;z-index:auto;display:block;max-width:980px;margin:0 auto;border-radius:22px;overflow:hidden;background:transparent;box-shadow:0 0 0 1px #D3DEDB}
   .mf-door .mfov-h{position:sticky;top:0;z-index:20}
   .mf-door .mfov-b{overflow:visible;padding:12px 10px 28px}
-  #mfOv.mf-door .tm-nav{top:58px}
+  #mfOv.mf-door .tm-nav{position:static}
   .mf-door .mfov-go{flex:none;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;border:0;background:#2e9b5f;color:#fff;cursor:pointer;white-space:nowrap}
   .mf-door,.mf-door *{box-sizing:border-box}
   .mf-door{text-align:left}
+  #heroTop{text-align:left}
+  #heroTop{max-width:980px;margin:0 auto;padding:20px}
+  #heroTop p{color:#E3F6F2;font-size:14px}
+  #heroTop p:last-child{margin-bottom:0}
+  #tmPanTentang>.tm-hero{display:none}
+  /* animasi cover di paling atas */
+  .cv-top{margin:0 auto;width:min(100%,420px);aspect-ratio:464/688;border-radius:26px;overflow:hidden;background:#0A2422 center/cover;box-shadow:0 0 0 1px rgba(23,38,42,.12),0 22px 48px -20px rgba(23,38,42,.45)}
+  .cv-top video{display:block;width:100%;height:100%;object-fit:cover}
   /* banner lagu tema */
   .ts{position:relative;margin:0 auto;max-width:980px;border-radius:30px;padding:clamp(20px,4vw,40px);color:#17262A;overflow:hidden;
       background:#F3F6F5;box-shadow:none}
-        .ts-in{position:relative;display:grid;grid-template-columns:minmax(200px,264px) 1fr;gap:clamp(20px,4vw,44px);align-items:center}
+        .ts-top{display:flex;justify-content:center}
+        .ts-top .ts-gif{width:min(264px,70vw)}
+        .ts-in{position:relative;display:grid;grid-template-columns:1fr;gap:clamp(20px,4vw,44px);align-items:center}
         .ts-gif{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:464/688;background:#0A2422 center/cover no-repeat;
                 box-shadow:0 0 0 1px rgba(23,38,42,.12),0 18px 40px -16px rgba(23,38,42,.35)}
         .ts-gif img{display:block;width:100%;height:100%;object-fit:cover}
@@ -164,11 +174,27 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
         .ts-t:hover .ts-go{background:#1B7A6E;color:#fff}
         .ts-by{margin:16px 0 0;font-size:12px;color:#667D80}
         @media(max-width:700px){.ts{border-radius:24px}.ts-in{grid-template-columns:1fr;justify-items:center;text-align:left}.ts-gif{width:min(230px,64vw)}.ts-b{width:100%}}
+        .ts-row{display:flex;gap:clamp(10px,2.5vw,24px);align-items:flex-start;max-width:980px;margin:0 auto}
+        .ts-row .ts-top{flex:0 0 36%;max-width:264px;position:sticky;top:12px}
+        .ts-row .ts-top .ts-gif{width:100%}
+        .ts-row .ts{flex:1;min-width:0;margin:0;padding:clamp(14px,3vw,32px)}
+        @media(max-width:700px){.ts-row .ts-top .ts-gif{width:100%}.ts-row .ts h2{font-size:22px}.ts-row .ts-lirik{padding-left:10px;margin-bottom:14px}.ts-row .ts-lirik p{font-size:13px;line-height:1.5}.ts-row .ts-t{gap:8px;padding:8px 10px;min-height:52px}.ts-row .ts-n{width:28px;height:28px;font-size:13px}.ts-row .ts-go{width:28px;height:28px}.ts-row .ts-x b{font-size:14px}.ts-row .ts-x span{font-size:11.5px}.ts-row .ts{border-radius:20px}}
         @media (prefers-reduced-motion:reduce){.ts-eq i{animation:none;height:70%}.ts-t{transition:none}.ts-t:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <figure class="cv-top">
+    <video id="cvVid" autoplay muted loop playsinline preload="auto" width="464" height="688" aria-label="Animasi METAFilsafat: jaringan kristal biru"></video>
+  </figure>
+  <div style="height:18px"></div>
+  <header class="tm-hero" id="heroTop">
+      <small>Filsafat · Tasawuf · Kalam · Sains</small>
+      <h2>METAPHILOSOPHIA</h2>
+      <b>Kerangka Epistemologi &amp; Penjernihan Istilah</b>
+      <p>Menemukan pegangan keimanan di tengah arus deras istilah global. Mengapa ribuan istilah filsafat, tasawuf, kalam, dan fisika modern kerap mengaburkan pemahaman, dan bagaimana menyaring semuanya lewat kebenaran mutlak universal agar kembali lurus kepada Al-Qur'an, Hadits, serta penjelasan ulama yang otoritatif.</p>
+    </header>
+  <div style="height:18px"></div>
   <div id="mfOv" class="mf-door" aria-label="MetaFilsafat">
     <div class="mfov-h"><div class="mfov-t" role="tablist"><button type="button" data-s="0" role="tab" aria-selected="true">MetaFilsafat</button><button type="button" data-s="1" role="tab" aria-selected="false">Visi &amp; Misi</button></div><button type="button" class="mfov-go" id="mfGo">Masuk ›</button></div>
     <div class="mfov-b"><details class="tm" id="tentangMF" open>
@@ -372,14 +398,17 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
 </details></div>
   </div>
   <div style="height:18px"></div>
+  <div class="ts-row">
+  <div class="ts-top">
+    <div class="ts-gif">
+      <picture>
+        <source srcset="tema.jpg" media="(prefers-reduced-motion: reduce)">
+        <img src="tema.gif" alt="Hati kaca hijau dengan kelopak sakura" width="264" height="391" decoding="async" onerror="this.closest('.ts-gif').style.display='none'">
+      </picture>
+    </div>
+  </div>
   <section id="themeSongs" class="ts" aria-labelledby="tsJudul">
   <div class="ts-in">
-        <div class="ts-gif">
-          <picture>
-            <source srcset="tema.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="tema.gif" alt="Hati kaca hijau bercahaya di antara kelopak sakura yang berjatuhan" width="264" height="391" decoding="async" onerror="this.closest('.ts-gif').style.display='none'">
-          </picture>
-        </div>
         <div class="ts-b">
           <span class="ts-k"><span class="ts-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Lagu tema</span></span>
           <h2 id="tsJudul">METAFilsafat</h2>
@@ -397,13 +426,14 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
         </div>
       </div>
     </section>
+  </div>
 </div>
 <div class="st" id="masukBar">
   <div class="spin" id="spin"></div>
   <p id="msg">Membuka server…</p>
   <div class="aksi" id="aksi"></div>
 </div>
-<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v10</p>
+<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v15</p>
 <script>
 /* Tentang MetaFilsafat: isi interaktif dan tautan loncat antarbagian (termasuk ke simulasi di bagian lain halaman) */
 (function(){
@@ -493,6 +523,15 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   var SERVER_BAWAAN = 'https://metametrik.shares.zrok.io';   // cadangan bila config.json hilang/rusak; config.json tetap diutamakan
   var TUNDA = 5000;                         // lama banner tampil sebelum masuk otomatis (ms)
   var msg = document.getElementById('msg'), aksi = document.getElementById('aksi'), spin = document.getElementById('spin');
+  var cv = document.getElementById('cvVid');            // animasi cover: utamakan yang dipakai situs (server); bila gagal/lambat, pakai cover.mp4 di repo ini
+  if (cv) {
+    var cadangan = false;
+    var pakaiCadangan = function () { if (cadangan) return; cadangan = true; cv.poster = 'cover.jpg'; cv.src = 'cover.mp4'; cv.load(); var pl = cv.play(); if (pl && pl.catch) pl.catch(function () {}); };
+    cv.addEventListener('error', pakaiCadangan);
+    setTimeout(function () { if (cv.readyState < 2) pakaiCadangan(); }, 6000);
+    cv.src = SERVER_BAWAAN + '/aset/cover_notebook.mp4';
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.removeAttribute('autoplay'); cv.pause(); } } catch (e) {}
+  }
   var dasar = SERVER_BAWAAN;                // alamat server (diperbarui dari config.json bila ada)
   window.__dasar = dasar;
   var t0 = Date.now(), tahan = true, tujuan = '', siap = false, sisaTimer = null;
