@@ -140,10 +140,11 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   #heroTop p:last-child{margin-bottom:0}
   #tmPanTentang>.tm-hero{display:none}
   /* animasi cover di paling atas */
-  .cv-top{position:relative;margin:-22px 0 0;margin-left:calc(50% - 50vw);width:100vw;padding:18px 14px;overflow:hidden;background:#0A2422;display:flex;justify-content:center}
-  .cv-bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) saturate(1.2);opacity:.85;pointer-events:none}
-  .cv-fg{position:relative;width:min(100%,980px,calc(72vh * 464 / 688));aspect-ratio:464/688;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 22px 48px -18px rgba(0,0,0,.55)}
+  #heroTop{display:flex;gap:clamp(12px,2.5vw,24px);align-items:center}
+  .cv-fg{flex:0 0 38%;max-width:300px;aspect-ratio:464/688;border-radius:16px;overflow:hidden;background:#0A2422;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
   .cv-fg video{display:block;width:100%;height:100%;object-fit:cover}
+  .hero-t{flex:1;min-width:0}
+  @media(max-width:700px){#heroTop{padding:14px;gap:12px;align-items:flex-start}#heroTop h2{font-size:18px;letter-spacing:.04em}#heroTop b{font-size:13px}#heroTop p{font-size:12.5px;line-height:1.5}#heroTop small{font-size:9.5px}}
   /* banner lagu tema */
   .ts{position:relative;margin:0 auto;max-width:980px;border-radius:30px;padding:clamp(20px,4vw,40px);color:#17262A;overflow:hidden;
       background:#F3F6F5;box-shadow:none}
@@ -187,16 +188,14 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
 </head>
 <body>
 <div class="wrap">
-  <figure class="cv-top">
-    <video id="cvBg" class="cv-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-    <div class="cv-fg"><video id="cvVid" autoplay muted loop playsinline preload="auto" width="464" height="688" aria-label="Animasi METAFilsafat: jaringan kristal biru"></video></div>
-  </figure>
-  <div style="height:18px"></div>
   <header class="tm-hero" id="heroTop">
+    <div class="cv-fg"><video id="cvVid" autoplay muted loop playsinline preload="auto" width="464" height="688" aria-label="Animasi METAFilsafat: jaringan kristal biru"></video></div>
+    <div class="hero-t">
       <small>Filsafat · Tasawuf · Kalam · Sains</small>
       <h2>METAPHILOSOPHIA</h2>
       <b>Kerangka Epistemologi &amp; Penjernihan Istilah</b>
       <p>Menemukan pegangan keimanan di tengah arus deras istilah global. Mengapa ribuan istilah filsafat, tasawuf, kalam, dan fisika modern kerap mengaburkan pemahaman, dan bagaimana menyaring semuanya lewat kebenaran mutlak universal agar kembali lurus kepada Al-Qur'an, Hadits, serta penjelasan ulama yang otoritatif.</p>
+    </div>
     </header>
   <div style="height:18px"></div>
   <div id="mfOv" class="mf-door" aria-label="MetaFilsafat">
@@ -437,7 +436,7 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   <p id="msg">Membuka server…</p>
   <div class="aksi" id="aksi"></div>
 </div>
-<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v19</p>
+<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v20</p>
 <script>
 /* Tentang MetaFilsafat: isi interaktif dan tautan loncat antarbagian (termasuk ke simulasi di bagian lain halaman) */
 (function(){
