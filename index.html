@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
   body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:22px 14px;
        font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F3F6F5;color:#17262A}
   .wrap{width:100%;max-width:980px}
@@ -139,7 +140,7 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   #heroTop p:last-child{margin-bottom:0}
   #tmPanTentang>.tm-hero{display:none}
   /* animasi cover di paling atas */
-  .cv-top{margin:0 auto;width:min(100%,420px);aspect-ratio:464/688;border-radius:26px;overflow:hidden;background:#0A2422 center/cover;box-shadow:0 0 0 1px rgba(23,38,42,.12),0 22px 48px -20px rgba(23,38,42,.45)}
+  .cv-top{margin:-22px 0 0;margin-left:calc(50% - 50vw);width:100vw;height:min(calc(100vw * 688 / 464),82vh);border-radius:0 0 26px 26px;overflow:hidden;background:#0A2422 center/cover;box-shadow:0 22px 48px -20px rgba(23,38,42,.45)}
   .cv-top video{display:block;width:100%;height:100%;object-fit:cover}
   /* banner lagu tema */
   .ts{position:relative;margin:0 auto;max-width:980px;border-radius:30px;padding:clamp(20px,4vw,40px);color:#17262A;overflow:hidden;
@@ -433,7 +434,7 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   <p id="msg">Membuka server…</p>
   <div class="aksi" id="aksi"></div>
 </div>
-<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v15</p>
+<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v17</p>
 <script>
 /* Tentang MetaFilsafat: isi interaktif dan tautan loncat antarbagian (termasuk ke simulasi di bagian lain halaman) */
 (function(){
@@ -523,13 +524,9 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   var SERVER_BAWAAN = 'https://metametrik.shares.zrok.io';   // cadangan bila config.json hilang/rusak; config.json tetap diutamakan
   var TUNDA = 5000;                         // lama banner tampil sebelum masuk otomatis (ms)
   var msg = document.getElementById('msg'), aksi = document.getElementById('aksi'), spin = document.getElementById('spin');
-  var cv = document.getElementById('cvVid');            // animasi cover: utamakan yang dipakai situs (server); bila gagal/lambat, pakai cover.mp4 di repo ini
+  var cv = document.getElementById('cvVid');            // animasi kristal: cover.mp4 di repo ini
   if (cv) {
-    var cadangan = false;
-    var pakaiCadangan = function () { if (cadangan) return; cadangan = true; cv.poster = 'cover.jpg'; cv.src = 'cover.mp4'; cv.load(); var pl = cv.play(); if (pl && pl.catch) pl.catch(function () {}); };
-    cv.addEventListener('error', pakaiCadangan);
-    setTimeout(function () { if (cv.readyState < 2) pakaiCadangan(); }, 6000);
-    cv.src = SERVER_BAWAAN + '/aset/cover_notebook.mp4';
+    cv.poster = 'cover.jpg'; cv.src = 'cover.mp4';
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.removeAttribute('autoplay'); cv.pause(); } } catch (e) {}
   }
   var dasar = SERVER_BAWAAN;                // alamat server (diperbarui dari config.json bila ada)
