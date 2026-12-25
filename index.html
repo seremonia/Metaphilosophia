@@ -140,8 +140,10 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   #heroTop p:last-child{margin-bottom:0}
   #tmPanTentang>.tm-hero{display:none}
   /* animasi cover di paling atas */
-  .cv-top{margin:-22px 0 0;margin-left:calc(50% - 50vw);width:100vw;height:min(calc(100vw * 688 / 464),82vh);border-radius:0 0 26px 26px;overflow:hidden;background:#0A2422 center/cover;box-shadow:0 22px 48px -20px rgba(23,38,42,.45)}
-  .cv-top video{display:block;width:100%;height:100%;object-fit:cover}
+  .cv-top{position:relative;margin:-22px 0 0;margin-left:calc(50% - 50vw);width:100vw;padding:18px 14px;overflow:hidden;background:#0A2422;display:flex;justify-content:center}
+  .cv-bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) saturate(1.2);opacity:.85;pointer-events:none}
+  .cv-fg{position:relative;width:min(100%,980px,calc(72vh * 464 / 688));aspect-ratio:464/688;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 22px 48px -18px rgba(0,0,0,.55)}
+  .cv-fg video{display:block;width:100%;height:100%;object-fit:cover}
   /* banner lagu tema */
   .ts{position:relative;margin:0 auto;max-width:980px;border-radius:30px;padding:clamp(20px,4vw,40px);color:#17262A;overflow:hidden;
       background:#F3F6F5;box-shadow:none}
@@ -186,7 +188,8 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
 <body>
 <div class="wrap">
   <figure class="cv-top">
-    <video id="cvVid" autoplay muted loop playsinline preload="auto" width="464" height="688" aria-label="Animasi METAFilsafat: jaringan kristal biru"></video>
+    <video id="cvBg" class="cv-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="cv-fg"><video id="cvVid" autoplay muted loop playsinline preload="auto" width="464" height="688" aria-label="Animasi METAFilsafat: jaringan kristal biru"></video></div>
   </figure>
   <div style="height:18px"></div>
   <header class="tm-hero" id="heroTop">
@@ -434,7 +437,7 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   <p id="msg">Membuka server…</p>
   <div class="aksi" id="aksi"></div>
 </div>
-<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v17</p>
+<p style="margin:0;font-size:11px;color:#667D80;opacity:.8">pintu v19</p>
 <script>
 /* Tentang MetaFilsafat: isi interaktif dan tautan loncat antarbagian (termasuk ke simulasi di bagian lain halaman) */
 (function(){
@@ -526,8 +529,10 @@ a.tm-pindah{background:#E5F4F1 !important;border-color:#1F7A7A !important}
   var msg = document.getElementById('msg'), aksi = document.getElementById('aksi'), spin = document.getElementById('spin');
   var cv = document.getElementById('cvVid');            // animasi kristal: cover.mp4 di repo ini
   if (cv) {
+    var bg = document.getElementById('cvBg');
     cv.poster = 'cover.jpg'; cv.src = 'cover.mp4';
-    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.removeAttribute('autoplay'); cv.pause(); } } catch (e) {}
+    if (bg) { bg.poster = 'cover.jpg'; bg.src = 'cover.mp4'; }
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.removeAttribute('autoplay'); cv.pause(); if (bg) { bg.removeAttribute('autoplay'); bg.pause(); } } } catch (e) {}
   }
   var dasar = SERVER_BAWAAN;                // alamat server (diperbarui dari config.json bila ada)
   window.__dasar = dasar;
